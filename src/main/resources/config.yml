@@ -15,12 +15,12 @@ sides:
 
 gui:
   titles:
-    main: "<gradient:#FFD700:#FF8C00><bold>Aurelia CoinFlip</bold></gradient>"
-    side: "<gradient:#FFD700:#FF8C00><bold>Taraf Seç</bold></gradient>"
-    list: "<gradient:#FFD700:#FF8C00><bold>Aktif Bahisler</bold></gradient>"
-    top: "<gradient:#FFD700:#FF8C00><bold>En Çok Kazananlar</bold></gradient>"
-    howto: "<gradient:#FFD700:#FF8C00><bold>Nasıl Oynanır?</bold></gradient>"
-    spin: "<gradient:#FFD700:#FF8C00><bold>Çark Dönüyor...</bold></gradient>"
+    main: "<gradient:#FFD700:#FF8C00><bold>ᴀᴜʀᴇʟɪᴀ ᴄᴏɪɴꜰʟɪᴘ</bold></gradient>"
+    side: "<gradient:#FFD700:#FF8C00><bold>ᴛᴀʀᴀꜰ ꜱᴇç</bold></gradient>"
+    list: "<gradient:#FFD700:#FF8C00><bold>ᴀᴋᴛɪꜰ ʙᴀʜɪꜱʟᴇʀ</bold></gradient>"
+    top: "<gradient:#FFD700:#FF8C00><bold>ᴇɴ çᴏᴋ ᴋᴀᴢᴀɴᴀɴʟᴀʀ</bold></gradient>"
+    howto: "<gradient:#FFD700:#FF8C00><bold>ɴᴀꜱɪʟ ᴏʏɴᴀɴɪʀ</bold></gradient>"
+    spin: "<gradient:#FFD700:#FF8C00><bold>çᴀʀᴋ ᴅöɴüʏᴏʀ</bold></gradient>"
   howto:
     - "<yellow>1. <gray>Ana menüden <gold>Bahis Oluştur</gold>'a tıkla."
     - "<yellow>2. <gray>Yazı ya da Tura tarafını seç."
@@ -32,7 +32,7 @@ gui:
     - "<gray>   kaybeden <red>her şeyini kaybeder</red>."
 
 messages:
-  prefix: "<gradient:#FFD700:#FF8C00><bold>AureliaCF</bold></gradient> <dark_gray>»</dark_gray> "
+  prefix: "<gradient:#FFD700:#FF8C00><bold>ᴀᴜʀᴇʟɪᴀ ᴄꜰ</bold></gradient> <dark_gray>»</dark_gray> "
   no-permission: "<red>Bunun için yetkin yok."
   only-player: "<red>Bu komut sadece oyunculara özel."
   reload: "<green>Config yenilendi."
