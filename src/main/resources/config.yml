@@ -1,0 +1,53 @@
+# Aurelia CoinFlip - Sari/Turuncu tema
+# Mesajlar MiniMessage formatindadir: <gradient:#FFD700:#FF8C00>yazi</gradient>
+
+settings:
+  min-bet: 1000            # en dusuk bahis
+  max-open-bets-per-player: 5
+  tax-percent: 0           # kazananin odulunden kesilecek vergi (%)
+  broadcast-create: true   # bahis acilinca herkese duyur
+  broadcast-win-min: 1000000   # bu miktar ve ustu kazanclar herkese duyurulur
+  money-format: "#,##0.##"
+
+sides:
+  YAZI: "Yazı"
+  TURA: "Tura"
+
+gui:
+  titles:
+    main: "<gradient:#FFD700:#FF8C00><bold>Aurelia CoinFlip</bold></gradient>"
+    side: "<gradient:#FFD700:#FF8C00><bold>Taraf Seç</bold></gradient>"
+    list: "<gradient:#FFD700:#FF8C00><bold>Aktif Bahisler</bold></gradient>"
+    top: "<gradient:#FFD700:#FF8C00><bold>En Çok Kazananlar</bold></gradient>"
+    howto: "<gradient:#FFD700:#FF8C00><bold>Nasıl Oynanır?</bold></gradient>"
+    spin: "<gradient:#FFD700:#FF8C00><bold>Çark Dönüyor...</bold></gradient>"
+  howto:
+    - "<yellow>1. <gray>Ana menüden <gold>Bahis Oluştur</gold>'a tıkla."
+    - "<yellow>2. <gray>Yazı ya da Tura tarafını seç."
+    - "<yellow>3. <gray>Sohbete yatırmak istediğin parayı yaz."
+    - "<gray>   (örn: <gold>500000</gold>, <gold>2m</gold>, <gold>1.5b</gold>) İptal için: <red>iptal"
+    - "<yellow>4. <gray>Bahsin <gold>Aktif Bahisler</gold> menüsüne düşer."
+    - "<yellow>5. <gray>Parası yeten biri bahse tıklayınca çark döner."
+    - "<yellow>6. <gray>Çarkta kafası denk gelen <green>paranın 2 katını</green> alır,"
+    - "<gray>   kaybeden <red>her şeyini kaybeder</red>."
+
+messages:
+  prefix: "<gradient:#FFD700:#FF8C00><bold>AureliaCF</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>Bunun için yetkin yok."
+  only-player: "<red>Bu komut sadece oyunculara özel."
+  reload: "<green>Config yenilendi."
+  usage: "<yellow>Kullanım: <gold>/cf</gold> ya da <gold>/cf <miktar> <yazi|tura></gold>"
+  input-prompt: "<yellow>Taraf: <gold>{side}</gold>. <gray>Yatıracağın parayı yaz <dark_gray>(örn: 500k, 2m) <gray>| İptal için <red>iptal"
+  input-cancelled: "<red>Bahis oluşturma iptal edildi."
+  invalid-amount: "<red>Geçersiz miktar."
+  min-bet: "<red>En düşük bahis <gold>{min}</gold>."
+  too-many-bets: "<red>En fazla <gold>{max}</gold> açık bahsin olabilir."
+  not-enough-money: "<red>Yeterli paran yok. Gereken: <gold>{amount}"
+  bet-created: "<green>Bahis oluşturuldu: <gold>{amount}</gold> <gray>({side})"
+  bet-broadcast: "<gold>{player}</gold> <yellow>{amount}</yellow> <gray>tutarında <gold>{side}</gold> bahsi açtı! <yellow>/cf"
+  bet-cancelled: "<yellow>Bahsin iptal edildi, paran iade edildi."
+  bet-gone: "<red>Bu bahis artık yok."
+  own-bet: "<red>Kendi bahsine katılamazsın."
+  win: "<green><bold>KAZANDIN!</bold> <gray>Hesabına <gold>{amount}</gold> yattı."
+  lose: "<red><bold>KAYBETTİN!</bold> <gray>Yatırdığın <gold>{amount}</gold> gitti."
+  win-broadcast: "<gold>{winner}</gold> <gray>CoinFlip'te <yellow>{loser}</yellow> karşısında <green>{amount}</green> kazandı!"

@@ -1,0 +1,16 @@
+name: AureliaCF
+version: ${project.version}
+main: me.aurelia.cf.AureliaCF
+api-version: '1.20'
+folia-supported: true
+depend: [Vault]
+description: Aurelia CoinFlip - sari turuncu temali bahis sistemi
+commands:
+  cf:
+    description: CoinFlip menusunu acar
+    aliases: [coinflip]
+permissions:
+  aureliacf.use:
+    default: true
+  aureliacf.admin:
+    default: op
