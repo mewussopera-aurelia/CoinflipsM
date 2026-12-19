@@ -62,7 +62,7 @@ public class CFGui implements Listener {
     private ItemStack item(Material m, String name, String... lore) {
         ItemStack it = new ItemStack(m);
         ItemMeta im = it.getItemMeta();
-        im.displayName(c(name));
+        im.displayName(c(SmallCaps.convert(name)));
         if (lore.length > 0) {
             List<Component> l = new ArrayList<>();
             for (String s : lore) l.add(c(s));
@@ -84,28 +84,53 @@ public class CFGui implements Listener {
         return it;
     }
 
-    /** Bos slotlari sari-turuncu cam panellerle doldurur. */
+    /** Bos slotlari doldurur: ust/alt satir turuncu, ortasi sari (satranc deseni yok). */
     private void fill(Inventory inv) {
         for (int i = 0; i < inv.getSize(); i++) {
             if (inv.getItem(i) == null) {
-                inv.setItem(i, item(i % 2 == 0 ? Material.YELLOW_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE, " "));
+                int rows = inv.getSize() / 9, row = i / 9;
+                boolean edge = row == 0 || row == rows - 1;
+                inv.setItem(i, item(edge ? Material.ORANGE_STAINED_GLASS_PANE : Material.YELLOW_STAINED_GLASS_PANE, " "));
             }
         }
     }
 
     // ---------- Menuler ----------
     public void openMain(Player p) {
-        Holder h = make(Type.MAIN, 27, "main");
-        h.inv.setItem(10, item(Material.GOLD_INGOT, grad("Bahis Oluştur"),
-                "<gray>Yazı ya da Tura seç,", "<gray>istediğin kadar para yatır.", "", "<yellow>▶ Tıkla"));
-        h.inv.setItem(12, item(Material.CHEST, grad("Aktif Bahisler"),
-                "<gray>Açık bahislere katıl.", "<gray>Şu an: <gold>" + pl.bets.size() + " <gray>bahis", "", "<yellow>▶ Tıkla"));
-        h.inv.setItem(14, item(Material.NETHER_STAR, grad("En Çok Kazananlar"),
-                "<gray>Sıralamaya göz at.", "", "<yellow>▶ Tıkla"));
-        h.inv.setItem(16, item(Material.BOOK, grad("Nasıl Oynanır?"),
+        Holder h = make(Type.MAIN, 54, "main");
+        UUID u = p.getUniqueId();
+
+        // Orta satir: ortada Bahis Olustur, yanlarda Aktif Bahisler ve En Cok Kazananlar
+        h.inv.setItem(20, item(Material.CHEST, grad("Aktif Bahisler"),
+                "<gray>Açık bahislere katıl.", "",
+                "<gray>Şu an: <gold>" + pl.bets.size() + " <gray>bahis", "", "<yellow>▶ Tıkla"));
+        h.inv.setItem(22, item(Material.GOLD_INGOT, grad("Bahis Oluştur"),
+                "<gray>Yazı ya da Tura seç,", "<gray>istediğin kadar para yatır.", "",
+                "<yellow>▶ Tıkla"));
+        h.inv.setItem(24, item(Material.NETHER_STAR, grad("En Çok Kazananlar"),
+                "<gray>Sunucunun en şanslıları.", "", "<yellow>▶ Tıkla"));
+
+        // Alt satir: istatistik, nasil oynanir, kapat
+        h.inv.setItem(46, head(p, grad(SmallCaps.convert("İstatistiklerin")),
+                "<gray>Galibiyet: <green>" + pl.statWins(u),
+                "<gray>Mağlubiyet: <red>" + pl.statLosses(u),
+                "<gray>Toplam kazanç: <yellow>" + pl.fmt(pl.statWon(u))));
+        h.inv.setItem(49, item(Material.BOOK, grad("Nasıl Oynanır?"),
                 "<gray>Kuralları öğren.", "", "<yellow>▶ Tıkla"));
-        fill(h.inv);
+        h.inv.setItem(52, item(Material.BARRIER, "<red><bold>Kapat"));
+
+        fillMain(h.inv);
         p.openInventory(h.inv);
+    }
+
+    /** Ana menu icin sari-turuncu gradient arka plan. Ust ve alt kenar turuncu, orta sari. */
+    private void fillMain(Inventory inv) {
+        for (int i = 0; i < inv.getSize(); i++) {
+            if (inv.getItem(i) != null) continue;
+            int row = i / 9, col = i % 9;
+            boolean orange = row == 0 || row == 5 || (row == 2 && (col <= 1 || col >= 7));
+            inv.setItem(i, item(orange ? Material.ORANGE_STAINED_GLASS_PANE : Material.YELLOW_STAINED_GLASS_PANE, " "));
+        }
     }
 
     public void openSide(Player p) {
@@ -172,10 +197,11 @@ public class CFGui implements Listener {
         int s = e.getSlot();
         switch (h.type) {
             case MAIN -> {
-                if (s == 10) openSide(p);
-                else if (s == 12) openList(p);
-                else if (s == 14) openTop(p);
-                else if (s == 16) openHowto(p);
+                if (s == 22) openSide(p);
+                else if (s == 20) openList(p);
+                else if (s == 24) openTop(p);
+                else if (s == 49) openHowto(p);
+                else if (s == 52) p.closeInventory();
             }
             case SIDE -> {
                 if (s == 11) startInput(p, "YAZI");
